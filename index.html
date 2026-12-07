@@ -36,7 +36,7 @@ button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 #tf{padding-top:12px}
 #f input,#f select,#tf input,#tf select,#na input,.bar input{min-height:56px;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--inp);width:100%}
 #f .p,#tf .p,#na .p{min-height:56px;font-size:18px}
-#f .p,#tf .p{grid-column:1/-1}
+#f .p,#tf .p,#fcan{grid-column:1/-1}#fcan{min-height:48px}
 #na{display:flex;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 #na input{flex:1;min-width:140px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
@@ -58,7 +58,7 @@ td.ds{white-space:normal;min-width:140px}td.dx{white-space:nowrap}
 tr.cl td{opacity:.78}
 .x{border:0;background:none;color:var(--mut);padding:2px 8px;min-height:36px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
-@media (min-width:720px){#f{grid-template-columns:150px 170px 1fr 150px auto}#f .p{grid-column:auto;padding:0 28px}}
+@media (min-width:720px){#f{grid-template-columns:150px 170px 1fr 150px auto}#f .p,#fcan{grid-column:auto;padding:0 28px}}
 @media (max-width:640px){
 main{padding:14px 12px 36px}
 .wrap{border:0;background:none;overflow:visible}
@@ -109,7 +109,8 @@ input[type=checkbox]{width:28px;height:28px}
  <select id="type" aria-label="Type"><option value="-1">Payment (−)</option><option value="1">Deposit (+)</option></select>
  <input id="desc" placeholder="Description" required aria-label="Description">
  <input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" required aria-label="Amount">
- <button class="p" type="submit">Add transaction</button>
+ <button class="p" type="submit" id="fsub">Add transaction</button>
+ <button type="button" id="fcan" style="display:none">Cancel edit</button>
 </form>
 <div class="bar"><input id="q" placeholder="Search description…" aria-label="Search"><button id="so" type="button"></button><button id="csv" type="button">Export CSV</button></div>
 <p class="st" id="hint" style="color:var(--mut);margin:0 0 8px"></p>
@@ -130,7 +131,7 @@ function calc(a){var b=a.start,c=a.start;a.tx.forEach(function(t){b+=t.amt;if(t.
 function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function route(){
  var h=location.hash.slice(1);cur=S.accounts.find(function(a){return "a"+a.id===h})||null;
- $("ep").style.display="none";$("home").style.display=cur?"none":"block";$("acc").style.display=cur?"block":"none";
+ endEdit();$("ep").style.display="none";$("home").style.display=cur?"none":"block";$("acc").style.display=cur?"block":"none";
  if(cur)renderAcc();else renderHome();
 }
 function renderHome(){
@@ -187,10 +188,11 @@ function renderAcc(){
   td(fmt(t.bal),"n bl");
   var d=el("td",null,"dx"),b=el("button","✕","x");b.title="Delete";b.setAttribute("aria-label","Delete transaction");
   b.onclick=function(){if(confirm(t.tid?"This is one side of a transfer. Delete both sides?":"Delete this transaction?")){
-   S.accounts.forEach(function(ac){ac.tx=ac.tx.filter(function(x){return x!==t&&!(t.tid&&x.tid===t.tid)})});save();renderAcc()}};
+   S.accounts.forEach(function(ac){ac.tx=ac.tx.filter(function(x){return x!==t&&!(t.tid&&x.tid===t.tid)})});endEdit();save();renderAcc()}};
   if(t.cl&&bank&&!q){[["▲",1,"Move up"],["▼",-1,"Move down"]].forEach(function(m){
    var mb=el("button",m[0],"x");mb.title=m[2];mb.setAttribute("aria-label",m[2]);mb.onclick=function(){move(a,t,m[1])};d.appendChild(mb)})}
-  d.appendChild(b);tr.appendChild(d);tb.appendChild(tr);
+  var eb=el("button","✎","x");eb.title="Edit";eb.setAttribute("aria-label","Edit transaction");eb.onclick=function(){startEdit(t)};
+  d.appendChild(eb);d.appendChild(b);tr.appendChild(d);tb.appendChild(tr);
  });
 }
 $("na").onsubmit=function(e){e.preventDefault();
@@ -223,9 +225,20 @@ $("sv").onclick=function(){var n=$("en").value.trim(),v=parseFloat($("es").value
  if(!n){alert("Please enter an account name.");return}
  cur.name=n;cur.start=isNaN(v)?0:v;cur.startSet=true;$("ep").style.display="none";save();renderAcc()};
 $("dl").onclick=function(){if(confirm("Delete “"+cur.name+"” and all its transactions? This can’t be undone.")){S.accounts=S.accounts.filter(function(x){return x!==cur});save();location.hash=""}};
+var editing=null;
+function endEdit(){editing=null;$("fsub").textContent="Add transaction";$("fcan").style.display="none";$("type").disabled=false;$("desc").value=$("amt").value="";$("date").valueAsDate=new Date()}
+function startEdit(t){editing=t;$("date").value=t.date;$("type").value=t.amt<0?"-1":"1";$("type").disabled=!!t.tid;
+ $("desc").value=t.desc;$("amt").value=Math.abs(t.amt).toFixed(2);$("fsub").textContent="Save changes";$("fcan").style.display="";
+ $("f").scrollIntoView({behavior:"smooth",block:"center"});$("desc").focus()}
+$("fcan").onclick=endEdit;
 $("f").onsubmit=function(e){e.preventDefault();
- var a=parseFloat($("amt").value);if(!(a>0))return;
- cur.tx.push({id:Date.now()+Math.random(),date:$("date").value,ref:"",desc:$("desc").value.trim(),cat:"",amt:Math.round(a*100)/100*parseInt($("type").value),cl:false});
+ var a=Math.round(parseFloat($("amt").value)*100)/100;if(!(a>0))return;
+ var desc=$("desc").value.trim(),date=$("date").value;
+ if(editing){var t=editing,sign=t.tid?(t.amt<0?-1:1):parseInt($("type").value);
+  t.date=date;t.desc=desc;t.amt=a*sign;
+  if(t.tid)S.accounts.forEach(function(ac){ac.tx.forEach(function(o){if(o!==t&&o.tid===t.tid){o.date=date;o.amt=-t.amt}})});
+  endEdit();save();renderAcc();return}
+ cur.tx.push({id:Date.now()+Math.random(),date:date,ref:"",desc:desc,cat:"",amt:a*parseInt($("type").value),cl:false});
  $("desc").value=$("amt").value="";$("desc").focus();save();renderAcc()};
 $("q").oninput=function(){renderAcc()};
 $("csv").onclick=function(){
