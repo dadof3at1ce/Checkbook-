@@ -7,64 +7,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checkbook Register (Offline)</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mut:#6b7686;--line:#e2e6ec;--acc:#1f4e9c;--accfg:#fff;--neg:#b3261e;--pos:#1b7a3d;--inp:#fff;
+:root{--bg:#e8edf3;--card:#fcfcf9;--tx:#16233b;--mut:#5d6b80;--line:#d5dce6;--acc:#1f4e9c;--accfg:#fff;--neg:#b3261e;--pos:#1b7a3d;--inp:#fff;--hero:#1f4e9c;--stripe:rgba(31,78,156,.055);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--card:#1d232b;--tx:#e8ecf1;--mut:#97a2b1;--line:#2d3641;--acc:#6aa0ff;--accfg:#0d1622;--neg:#ff8b83;--pos:#6fd38f;--inp:#14181d}}
-:root[data-theme="dark"]{--bg:#14181d;--card:#1d232b;--tx:#e8ecf1;--mut:#97a2b1;--line:#2d3641;--acc:#6aa0ff;--accfg:#0d1622;--neg:#ff8b83;--pos:#6fd38f;--inp:#14181d}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1520;--card:#1a2230;--tx:#e9eef6;--mut:#9aa8bd;--line:#2a3547;--acc:#7aa8ff;--accfg:#0b1424;--neg:#ff8b83;--pos:#6fd38f;--inp:#121a26;--hero:#2c5db3;--stripe:rgba(122,168,255,.05)}}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:980px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.card small{color:var(--mut);display:block}.card b{font-size:20px;font-variant-numeric:tabular-nums}
-.card input{width:100%;font:inherit;font-size:20px;font-weight:700;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--tx);padding:0}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
-input,select,button{font:inherit;font-size:16px;color:var(--tx)}button{min-height:40px}details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}summary{cursor:pointer;font-weight:600}details form{border:0;padding:10px 0 0;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-form input,form select{background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px}
-button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
-.bar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.bar input{flex:1;min-width:140px;background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:8px}
-.bar .st{color:var(--mut);font-size:12px}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:640px}
-th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-td.ds{white-space:normal;min-width:140px}
-.neg{color:var(--neg)}.pos{color:var(--pos)}
-tr.cl td{opacity:.75}
-.x{border:0;background:none;color:var(--mut);padding:2px 6px}td.dx{white-space:nowrap}
-.empty{padding:24px;text-align:center;color:var(--mut)}
-.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
-.acct{cursor:pointer;text-align:left;padding:14px;display:block;width:100%}
-.acct:hover{border-color:var(--acc)}
-.acct .nm{font-weight:600;font-size:16px;margin-bottom:6px;overflow-wrap:anywhere}
-.acct b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
+body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(135deg,transparent 0 10px,var(--stripe) 10px 11px);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:18px 14px 40px}
+h1{font:700 28px/1.15 Georgia,"Iowan Old Style",serif;margin:6px 0 14px;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,button{font:inherit;font-size:16px;color:var(--tx)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 16px;min-height:44px;font-weight:600}
+button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card small{color:var(--mut);display:block;font-size:14px;margin-bottom:2px}
+.card b{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cards .card:first-child,.tot{background:var(--hero);color:#fff;border-color:var(--hero)}
+.cards .card:first-child small,.tot small{color:rgba(255,255,255,.82)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tot b{font-size:30px}
+.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.acct{cursor:pointer;text-align:left;padding:16px 16px 16px 20px;display:block;width:100%;font-weight:400;border-left:6px solid var(--acc);min-height:0}
+.acct .nm{font:700 18px/1.25 Georgia,"Iowan Old Style",serif;margin-bottom:8px;overflow-wrap:anywhere}
+.acct b{font-size:24px;display:block}
 .acct small{color:var(--mut)}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#f,#tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+#tf{padding-top:12px}
+#f input,#f select,#tf input,#tf select,#na input,.bar input{min-height:56px;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--inp);width:100%}
+#f .p,#tf .p,#na .p{min-height:56px;font-size:18px}
+#f .p,#tf .p{grid-column:1/-1}
+#na{display:flex;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#na input{flex:1;min-width:140px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .hd h1{margin:0;flex:1;overflow-wrap:anywhere}
-.back{border:0;background:none;color:var(--acc);padding:4px 0;font-weight:600}
-#na{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-#na input{flex:1;min-width:130px;background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:8px}
+.back{border:0;background:none;color:var(--acc);padding:4px 0;min-height:36px}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.bar input{flex:1;min-width:150px;min-height:48px;font-size:16px}
+.st{color:var(--mut);font-size:13px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.ds{white-space:normal;min-width:140px}td.dx{white-space:nowrap}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+tr.cl td{opacity:.78}
+.x{border:0;background:none;color:var(--mut);padding:2px 8px;min-height:36px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+@media (min-width:720px){#f{grid-template-columns:150px 170px 1fr 150px auto}#f .p{grid-column:auto;padding:0 28px}}
 @media (max-width:640px){
-main{padding:12px}
+main{padding:14px 12px 36px}
 .wrap{border:0;background:none;overflow:visible}
 table,tbody{display:block;min-width:0}
 thead{display:none}
-tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ds ds am" "dt dt bl" "ck ck dx";gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;align-items:center}
+tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ds ds am" "dt dt bl" "ck ck dx";gap:4px 10px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;align-items:center}
+tr.in{border-left-color:var(--pos)}tr.out{border-left-color:var(--neg)}
 td{border:0;padding:0;white-space:normal;text-align:left}
 td:empty{display:none}
-td.ds{grid-area:ds;font-weight:600;min-width:0}
-td.dt,td.bl{color:var(--mut);font-size:12px}
+td.ds{grid-area:ds;font-weight:600;font-size:17px;min-width:0}
+td.dt,td.bl{color:var(--mut);font-size:13px}
 td.dt{grid-area:dt}
-td.pay,td.dep{grid-area:am;font-weight:700;text-align:right}
+td.pay,td.dep{grid-area:am;font-weight:700;font-size:18px;text-align:right}
 td.bl{grid-area:bl;text-align:right}td.bl::before{content:"Bal "}
 td.ck{grid-area:ck}td.dx{grid-area:dx;text-align:right}
-input[type=checkbox]{width:26px;height:26px}
-.x{font-size:18px;min-width:40px}
+input[type=checkbox]{width:28px;height:28px}
+.x{font-size:18px;min-width:44px}
 }
 </style></head><body><main>
 <section id="home">
@@ -95,10 +106,10 @@ input[type=checkbox]{width:26px;height:26px}
 <form id="tf"><select id="tto" aria-label="To account"></select><input type="date" id="tdate" required aria-label="Date"><input id="tamt" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" required aria-label="Amount"><button class="p" type="submit">Transfer</button></form></details>
 <form id="f">
  <input type="date" id="date" required aria-label="Date">
- <input id="desc" placeholder="Description" required aria-label="Description">
  <select id="type" aria-label="Type"><option value="-1">Payment (−)</option><option value="1">Deposit (+)</option></select>
+ <input id="desc" placeholder="Description" required aria-label="Description">
  <input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="0.00" required aria-label="Amount">
- <button class="p" type="submit">Add</button>
+ <button class="p" type="submit">Add transaction</button>
 </form>
 <div class="bar"><input id="q" placeholder="Search description…" aria-label="Search"><button id="so" type="button"></button><button id="csv" type="button">Export CSV</button></div>
 <p class="st" id="hint" style="color:var(--mut);margin:0 0 8px"></p>
@@ -165,7 +176,7 @@ function renderAcc(){
  var vis=rows.slice().reverse().filter(function(t){return !q||t.desc.toLowerCase().indexOf(q)>-1});
  $("em").style.display=vis.length?"none":"block";
  vis.forEach(function(t){
-  var tr=el("tr");if(t.cl)tr.className="cl";
+  var tr=el("tr");tr.className=(t.cl?"cl ":"")+(t.amt>0?"in":"out");
   function td(txt,cls){var d=el("td",txt,cls);tr.appendChild(d)}
   td(t.date,"dt");td(t.desc,"ds");
   td(t.amt<0?fmt(-t.amt):"","n neg pay");td(t.amt>0?fmt(t.amt):"","n pos dep");
